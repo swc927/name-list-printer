@@ -155,3 +155,15 @@ button.secondary { background: #e5e7eb; color: #111827; }
 
   .paper:last-child { page-break-after: auto; }
 }
+
+@media screen and (max-width: 760px) {
+  .controls { grid-template-columns: minmax(0, 1fr); }
+  .topbar, .actions, .buttons, .row, .hero, .hero_actions, .stage-controls, .prompt-actions, .pillset { flex-wrap: wrap; }
+  .panel, .stage, .card, .controls, .field, .hero_actions, .stage-wrap, .slide-body, input, select, textarea, button {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  button { white-space: normal; overflow-wrap: anywhere; }
+  .controls > * { min-width:0; }
+}

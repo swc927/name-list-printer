@@ -325,3 +325,18 @@ document.getElementById("sampleBtn").addEventListener("click", () => {
 ["columnsInput", "fontInput", "rowHeightInput", "paperSelect"].forEach(id => {
   document.getElementById(id).addEventListener("input", buildPreview);
 });
+
+// Large print
+;(() => {
+  const field = id => document.getElementById(id);
+  const control = field('toolExtra');
+  control.addEventListener('click', () => {
+    const values = {"columnsInput": 3, "fontInput": 11, "rowHeightInput": 7};
+    for (const [key, value] of Object.entries(values)) {
+      const input = field(key);
+      input.value = value;
+      input.dispatchEvent(new Event('input', {bubbles: true}));
+      input.dispatchEvent(new Event('change', {bubbles: true}));
+    }
+  });
+})();
